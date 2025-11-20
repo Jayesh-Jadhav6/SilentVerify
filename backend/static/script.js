@@ -1,4 +1,4 @@
-console.log("script loaded");
+console.log("script loaded"); 
 
 const startTime = Date.now();
 let mouseMoves = [];
@@ -8,9 +8,11 @@ let scrolls = [];
 document.addEventListener("mousemove", e => {
   mouseMoves.push({ x: e.clientX, y: e.clientY, t: Date.now() });
 });
+
 document.addEventListener("click", e => {
   clicks.push({ x: e.clientX, y: e.clientY, t: Date.now() });
 });
+
 document.addEventListener("scroll", () => {
   scrolls.push({ scrollY: window.scrollY, t: Date.now() });
 });
@@ -76,29 +78,3 @@ async function submitForm() {
     console.error(err);
   }
 }
-
-
-// Fetch stats and render bar chart
-fetch("/stats")
-    .then(res => res.json())
-    .then(data => {
-        const ctx = document.getElementById("barChart").getContext("2d");
-        new Chart(ctx, {
-            type: "bar",
-            data: {
-                labels: ["Human", "Bot"],
-                datasets: [{
-                    label: "Prediction Count",
-                    data: [data.human, data.bot],
-                    backgroundColor: ["#007bff", "#dc3545"]
-                }]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    y: { beginAtZero: true }
-                }
-            }
-        });
-    })
-    .catch(err => console.error("Failed to load stats", err));

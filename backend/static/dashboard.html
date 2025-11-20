@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Passive CAPTCHA Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Passive CAPTCHA Dashboard</h1>
+
+    <h2>Prediction Stats</h2>
+    <canvas id="barChart" width="400" height="200"></canvas>
+
+    <h2 style="margin-top: 30px;">Recent Sessions (last 100)</h2>
+    <table id="sessionTable" border="1" cellpadding="6" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Label</th>
+          <th>Time on Page (s)</th>
+          <th>Mouse Moves</th>
+          <th>Clicks</th>
+          <th>Scrolls</th>
+          <th>User Agent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Filled by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Dashboard logic -->
+  <script src="dashboard.js"></script>
+</body>
+</html>

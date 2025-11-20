@@ -3,7 +3,7 @@ import json
 import random
 import time
 
-def generate_bot_data(num_sessions=50):
+def generate_bot_data(num_sessions=2):
     url = "http://127.0.0.1:5000/submit-data"
     
     print(f"🤖 Generating {num_sessions} bot sessions...")
