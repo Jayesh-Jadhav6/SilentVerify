@@ -5,6 +5,7 @@ import csv
 import os
 import joblib
 from datetime import datetime
+from flask import send_file
 
 
 
@@ -19,6 +20,22 @@ def serve_index():
     return app.send_static_file("index.html")
 
 CSV_FILE = "user_data.csv"
+
+@app.route("/download-data")
+def download_data():
+    if not os.path.exists(CSV_FILE):
+        return {"error": "No data file found"}, 404
+
+    try:
+        return send_file(
+            CSV_FILE,
+            mimetype="text/csv",
+            as_attachment=True,
+            download_name="user_data.csv"
+        )
+    except Exception as e:
+        print("Error sending CSV:", e)
+        return {"error": "Failed to send file"}, 500
 
 
 @app.route("/dashboard")
