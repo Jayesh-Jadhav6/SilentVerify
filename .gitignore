@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.exe
+*.pkl
+data/raw/archive/
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.egg-info/
+.superpowers/
