@@ -45,6 +45,16 @@ python -m alembic -c api/alembic.ini upgrade head
 python -m uvicorn app.main:create_app --factory --app-dir api --reload
 ```
 
+### Configuration
+
+| Variable         | Default               | Notes |
+|------------------|-----------------------|-------|
+| `DATABASE_URL`   | `sqlite:///./dev.db`  | `postgres://…` URLs (Render, Neon) are accepted and converted |
+| `IP_HASH_SALT`   | `dev-salt`            | **Required** with Postgres: a secret of 16+ characters, or the app refuses to start |
+| `MODEL_PATH`     | `models/baseline`     | Directory with `model.joblib` and `metadata.json` |
+| `DEMO_DIR`       | `demo`                | Static demo page served at `/` |
+| `CORS_ORIGINS`   | none                  | JSON list, e.g. `["https://example.com"]` |
+
 Run the checks:
 
 ```bash

@@ -5,12 +5,17 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class Point(BaseModel):
+    # NaN/Infinity parse from JSON but Postgres JSONB rejects them; refuse them here (422).
+    model_config = ConfigDict(allow_inf_nan=False)
+
     x: float
     y: float
     t: float
 
 
 class ScrollPoint(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
+
     y: float
     t: float
 

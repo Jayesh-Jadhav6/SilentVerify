@@ -1,8 +1,10 @@
 import uuid
 
+import pytest
 from conftest import make_settings
 from fastapi.testclient import TestClient
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from app.db import Base
 from app.main import create_app
@@ -92,4 +94,21 @@ def test_custom_max_moves_respected():
     with TestClient(app) as c:
         body = {"events": {"moves": [{"x": 1, "y": 1, "t": i} for i in range(50)]}, "page_ms": 1}
         r = c.post(URL, json=body)
-    assert r.status_code == 200
+        assert r.status_code == 200
+        with Session(app.state.engine) as s:
+            stored = s.get(Assessment, uuid.UUID(r.json()["assessment_id"]))
+    assert len(stored.raw_events["moves"]) == 10
+    assert stored.features["mouse_count"] == 10
+
+
+@pytest.mark.parametrize("bad", ["NaN", "Infinity", "-Infinity"])
+def test_non_finite_coordinates_rejected(client, bad):
+    raw = '{"events": {"moves": [{"x": ' + bad + ', "y": 1, "t": 1}]}, "page_ms": 10}'
+    r = client.post(URL, content=raw, headers={"content-type": "application/json"})
+    assert r.status_code == 422
+
+
+def test_non_finite_scroll_rejected(client):
+    raw = '{"events": {"scrolls": [{"y": NaN, "t": 1}]}, "page_ms": 10}'
+    r = client.post(URL, content=raw, headers={"content-type": "application/json"})
+    assert r.status_code == 422
