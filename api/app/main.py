@@ -5,8 +5,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from passive_captcha_ml.features import BASELINE_FEATURES
 from passive_captcha_ml.model import ModelArtifact
 
+from .body_limit import BodySizeLimitMiddleware
 from .db import make_engine
-from .routers import health
+from .routers import assess, health
 from .settings import Settings, get_settings
 
 
@@ -32,5 +33,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             allow_headers=["content-type"],
         )
 
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)
+
     app.include_router(health.router)
+    app.include_router(assess.router)
     return app
