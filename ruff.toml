@@ -1,0 +1,9 @@
+line-length = 100
+target-version = "py312"
+extend-exclude = ["legacy", "api/alembic/versions"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[lint.isort]
+known-first-party = ["app", "passive_captcha_ml"]

@@ -67,7 +67,7 @@ def load_legacy_csv(path: str | Path) -> pd.DataFrame:
                 timestamp, fields = fields[0], fields[1:]
             elif len(fields) != len(LEGACY_HEADER):
                 raise ValueError(f"row has {len(fields)} fields, expected 9 or 10")
-            row = dict(zip(LEGACY_HEADER, fields))
+            row = dict(zip(LEGACY_HEADER, fields, strict=True))
             label = {"human": 1, "bot": 0}[row["label"]]
             ua = row["userAgent"]
             records.append({

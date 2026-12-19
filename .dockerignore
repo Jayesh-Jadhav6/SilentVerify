@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+.superpowers
+legacy
+data
+docs
+**/__pycache__
+**/*.egg-info
+**/.pytest_cache
+**/tests
+**/*.db
+.env

@@ -30,7 +30,8 @@ class ModelArtifact:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         joblib.dump(self.model, directory / MODEL_FILE)
-        (directory / METADATA_FILE).write_text(json.dumps(self.metadata, indent=2), encoding="utf-8")
+        metadata_json = json.dumps(self.metadata, indent=2)
+        (directory / METADATA_FILE).write_text(metadata_json, encoding="utf-8")
 
     @classmethod
     def load(cls, directory: Path, expected_features: tuple[str, ...]) -> ModelArtifact:

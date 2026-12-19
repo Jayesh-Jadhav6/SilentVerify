@@ -1,9 +1,9 @@
 import pytest
+from conftest import make_settings
 from fastapi.testclient import TestClient
-from passive_captcha_ml.model import ModelLoadError
 
 from app.main import create_app
-from conftest import make_settings
+from passive_captcha_ml.model import ModelLoadError
 
 
 def test_healthz(client):

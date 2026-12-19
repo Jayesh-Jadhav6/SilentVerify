@@ -1,5 +1,6 @@
 import uuid
 
+from conftest import make_settings
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
@@ -7,7 +8,6 @@ from app.db import Base
 from app.main import create_app
 from app.models import Assessment
 from app.scoring import hash_ip
-from conftest import make_settings
 
 URL = "/api/v1/assess"
 

@@ -14,7 +14,8 @@ FIXTURE = Path(__file__).parent / "fixtures" / "legacy_sample.csv"
 
 def _tiny_artifact() -> ModelArtifact:
     rows = pd.DataFrame(
-        [[0, 0, 0, 0], [10, 200, 2, 3], [1, 0, 0, 0], [8, 150, 1, 0]], columns=list(BASELINE_FEATURES)
+        [[0, 0, 0, 0], [10, 200, 2, 3], [1, 0, 0, 0], [8, 150, 1, 0]],
+        columns=list(BASELINE_FEATURES),
     )
     model = RandomForestClassifier(n_estimators=5, random_state=0).fit(rows, [0, 1, 0, 1])
     return ModelArtifact(model, {"version": "baseline-test", "features": list(BASELINE_FEATURES)})

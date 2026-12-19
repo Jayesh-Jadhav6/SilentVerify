@@ -75,7 +75,8 @@ def main(argv: list[str] | None = None) -> dict:
     ModelArtifact(model, metadata).save(args.out)
 
     print(f"Saved {metadata['version']} to {args.out}")
-    print({k: metrics[k] for k in ("accuracy", "precision", "recall", "roc_auc", "real_human_recall")})
+    headline = ("accuracy", "precision", "recall", "roc_auc", "real_human_recall")
+    print({k: metrics[k] for k in headline})
     print(
         "WARNING: every simulated bot in the legacy data has zero events, so these numbers "
         "do not reflect performance against real bots."

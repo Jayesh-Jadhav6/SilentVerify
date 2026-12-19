@@ -1,6 +1,9 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, Request
-from passive_captcha_ml.features import Events
 from sqlalchemy.orm import Session
+
+from passive_captcha_ml.features import Events
 
 from ..db import get_session
 from ..models import Assessment
@@ -12,7 +15,7 @@ router = APIRouter(prefix="/api/v1")
 
 @router.post("/assess", response_model=AssessResponse)
 def assess(
-    body: AssessRequest, request: Request, session: Session = Depends(get_session)
+    body: AssessRequest, request: Request, session: Annotated[Session, Depends(get_session)]
 ) -> AssessResponse:
     settings = request.app.state.settings
     model = request.app.state.model

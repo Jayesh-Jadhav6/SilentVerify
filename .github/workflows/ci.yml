@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: captcha
+          POSTGRES_PASSWORD: captcha
+          POSTGRES_DB: captcha
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U captcha"
+          --health-interval 2s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            ml/pyproject.toml
+            api/pyproject.toml
+      - name: Install
+        run: pip install -e "ml[dev]" -e "api[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest ml/tests api/tests -q
+      - name: Migration smoke test (Postgres)
+        env:
+          DATABASE_URL: postgres://captcha:captcha@localhost:5432/captcha
+        run: |
+          alembic -c api/alembic.ini upgrade head
+          alembic -c api/alembic.ini check
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t silentverify:ci .
+      - name: Smoke test with Postgres
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do
+            curl -fsS localhost:8000/healthz && break
+            sleep 2
+          done
+          curl -fsS -X POST localhost:8000/api/v1/assess \
+            -H 'content-type: application/json' \
+            -d '{"events":{"moves":[{"x":1,"y":2,"t":3}]},"page_ms":1500}'
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
