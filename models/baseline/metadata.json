@@ -1,0 +1,29 @@
+{
+  "version": "baseline-2026.12.19",
+  "features": [
+    "page_s",
+    "mouse_count",
+    "click_count",
+    "scroll_count"
+  ],
+  "trained_at": "2026-12-19T10:00:17.732548+00:00",
+  "data_sha256": "66a3995041aee0209322590a26c48f8cb44ae91617885b0b5bffc0d2b8e5a58b",
+  "train_sources": {
+    "simulated_bot": 342,
+    "simulated_human": 300,
+    "real_human": 41
+  },
+  "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "roc_auc": 1.0,
+    "real_human_recall": 1.0,
+    "n_test": 137,
+    "test_sources": {
+      "simulated_bot": 69,
+      "simulated_human": 62,
+      "real_human": 6
+    }
+  }
+}
