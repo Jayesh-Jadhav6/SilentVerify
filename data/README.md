@@ -15,8 +15,8 @@ leading `timestamp` column was added to the writer later without rewriting the h
 |-------------------|-----:|----------------|
 | `simulated_bot`   | 342  | label bot, UA `FakeBotAgent/1.0` — from `legacy/simulate_bots.py`, **zero** mouse/click/scroll events |
 | `simulated_human` | 300  | label human, truncated UA from `legacy/simulate_human.py` |
-| `real_human`      | ~34  | label human, full real-browser UA |
-| `suspect`         | ~21  | contradictory: human label with bot UA, or bot label with real-browser UA — excluded from training |
+| `real_human`      | 41   | label human, full real-browser UA |
+| `suspect`         | 21   | contradictory: human label with bot UA, or bot label with real-browser UA — excluded from training |
 
 Because every simulated bot has no events at all, any model separates these classes
 trivially. Accuracy on this data says nothing about real bots; Phase 2 adds realistic bot
