@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:create_app", "--factory", "--app-dir", "api", "--port", "8000"],
+      "env": { "DATABASE_URL": "sqlite:///./api/dev.db" },
+      "port": 8000
+    }
+  ]
+}

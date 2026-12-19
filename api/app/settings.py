@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./dev.db"
     ip_hash_salt: str = "dev-salt"
     model_path: Path = Path("models/baseline")
+    demo_dir: Path | None = Path("demo")
     cors_origins: list[str] = []
     max_body_bytes: int = 262_144
     max_moves: int = 2000
