@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     cors_origins: list[str] = []
     max_body_bytes: int = 262_144
     max_moves: int = 2000
+    assess_per_minute: int = 30
 
     @field_validator("database_url")
     @classmethod

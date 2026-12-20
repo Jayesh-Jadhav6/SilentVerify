@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from passive_captcha_ml.features import Events
@@ -19,6 +19,10 @@ def assess(
 ) -> AssessResponse:
     settings = request.app.state.settings
     model = request.app.state.model
+    client_ip = request.client.host if request.client else None
+
+    if not request.app.state.assess_limiter.allow(client_ip or "unknown"):
+        raise HTTPException(status_code=429, detail="Too many requests, try again in a minute")
 
     events = body.events.model_dump()
     events["moves"] = events["moves"][-settings.max_moves:]
@@ -31,8 +35,9 @@ def assess(
         model_version=model.metadata["version"],
         features=features,
         raw_events={**events, "page_ms": body.page_ms, "meta": body.meta.model_dump()},
-        ip_hash=hash_ip(request.client.host if request.client else None, settings.ip_hash_salt),
+        ip_hash=hash_ip(client_ip, settings.ip_hash_salt),
         user_agent=body.meta.ua,
+        label_source="volunteer" if body.collect else None,
     )
     session.add(row)
     session.commit()

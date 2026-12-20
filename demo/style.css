@@ -84,3 +84,12 @@ button:disabled { opacity: .6; cursor: wait; }
 .signals dt { font-size: .8rem; color: var(--muted); }
 .signals dd { margin: 0; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .note { margin: 1rem 0 0; font-size: .85rem; color: var(--muted); }
+
+.banner {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: .8rem 1rem;
+  background: #eaf0ff;
+  border: 1px solid #c9d6fb;
+  border-radius: 10px;
+}

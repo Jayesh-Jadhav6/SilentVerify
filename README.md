@@ -62,6 +62,16 @@ ruff check .
 pytest ml/tests api/tests
 ```
 
+## Deploy (Render + Neon, free tiers)
+
+1. Create a free Postgres database on [Neon](https://neon.tech) and copy its connection string.
+2. On [Render](https://render.com): **New → Blueprint**, pick this repo. It reads `render.yaml`.
+3. Paste the Neon string as `DATABASE_URL`. Render generates `IP_HASH_SALT`.
+4. Share `https://<your-app>.onrender.com/?collect=1` with friends: those sessions are tagged
+   `volunteer` for training (the tag never changes a score).
+
+The free Render plan sleeps after 15 minutes idle; the first visit after that takes ~30–50 s.
+
 ## API
 
 `POST /api/v1/assess`

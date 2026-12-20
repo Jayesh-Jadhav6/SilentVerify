@@ -40,6 +40,9 @@ class AssessRequest(BaseModel):
     events: EventsIn
     meta: MetaIn = MetaIn()
     page_ms: int = Field(ge=0, le=86_400_000)
+    # Set by the demo's "help train the model" link. Only tags the row as a candidate
+    # training example; it never affects the score.
+    collect: bool = False
 
 
 class AssessResponse(BaseModel):

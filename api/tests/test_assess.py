@@ -112,3 +112,37 @@ def test_non_finite_scroll_rejected(client):
     raw = '{"events": {"scrolls": [{"y": NaN, "t": 1}]}, "page_ms": 10}'
     r = client.post(URL, content=raw, headers={"content-type": "application/json"})
     assert r.status_code == 422
+
+
+def test_collect_flag_tags_volunteer(client, session):
+    r = client.post(URL, json=human_like_body() | {"collect": True})
+    stored = session.get(Assessment, uuid.UUID(r.json()["assessment_id"]))
+    assert stored.label_source == "volunteer"
+
+
+def test_collect_flag_does_not_change_score(client):
+    plain = client.post(URL, json=bot_like_body()).json()
+    tagged = client.post(URL, json=bot_like_body() | {"collect": True}).json()
+    assert tagged["score"] == plain["score"] and tagged["label"] == "bot"
+
+
+def test_no_collect_flag_leaves_label_source_empty(client, session):
+    r = client.post(URL, json=human_like_body())
+    assert session.get(Assessment, uuid.UUID(r.json()["assessment_id"])).label_source is None
+
+
+def test_rate_limit_returns_429():
+    app = create_app(make_settings(assess_per_minute=3))
+    Base.metadata.create_all(app.state.engine)
+    with TestClient(app) as c:
+        codes = [c.post(URL, json=bot_like_body()).status_code for _ in range(4)]
+    assert codes == [200, 200, 200, 429]
+
+
+def test_rate_limit_is_per_ip():
+    app = create_app(make_settings(assess_per_minute=1))
+    Base.metadata.create_all(app.state.engine)
+    with TestClient(app, client=("1.1.1.1", 1)) as a, TestClient(app, client=("2.2.2.2", 1)) as b:
+        assert a.post(URL, json=bot_like_body()).status_code == 200
+        assert b.post(URL, json=bot_like_body()).status_code == 200
+        assert a.post(URL, json=bot_like_body()).status_code == 429

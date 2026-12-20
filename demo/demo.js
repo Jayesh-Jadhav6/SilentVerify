@@ -4,6 +4,8 @@
   const start = performance.now();
   const now = () => Math.round(performance.now() - start);
   const MAX_MOVES = 2000;
+  const collecting = new URLSearchParams(location.search).get("collect") === "1";
+  if (collecting) document.getElementById("collect-banner").hidden = false;
 
   const events = { moves: [], clicks: [], scrolls: [] };
 
@@ -39,6 +41,7 @@
         screen_h: screen.height,
       },
       page_ms: now(),
+      collect: collecting,
     };
     try {
       const res = await fetch("/api/v1/assess", {

@@ -11,6 +11,7 @@ from passive_captcha_ml.model import ModelArtifact
 
 from .body_limit import BodySizeLimitMiddleware
 from .db import make_engine
+from .rate_limit import RateLimiter
 from .routers import assess, health
 from .settings import Settings, get_settings
 
@@ -54,6 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.add_exception_handler(RequestValidationError, _validation_error)
     app.state.engine = make_engine(settings.database_url)
+    app.state.assess_limiter = RateLimiter(settings.assess_per_minute)
 
     if settings.cors_origins:
         app.add_middleware(
