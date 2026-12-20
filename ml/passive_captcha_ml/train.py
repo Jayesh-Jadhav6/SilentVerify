@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
+import sklearn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, roc_auc_score
 from sklearn.model_selection import train_test_split
@@ -67,6 +68,7 @@ def main(argv: list[str] | None = None) -> dict:
     metadata = {
         "version": f"baseline-{now:%Y.%m.%d}",
         "features": list(BASELINE_FEATURES),
+        "sklearn_version": sklearn.__version__,
         "trained_at": now.isoformat(),
         "data_sha256": hashlib.sha256(args.data.read_bytes()).hexdigest(),
         "train_sources": {k: int(v) for k, v in df.source.value_counts().items()},

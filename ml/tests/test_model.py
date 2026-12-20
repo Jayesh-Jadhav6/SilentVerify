@@ -49,3 +49,19 @@ def test_train_cli_on_fixture(tmp_path):
     assert "suspect" not in meta["train_sources"]
     for key in ("accuracy", "precision", "recall", "roc_auc", "n_test", "test_sources"):
         assert key in meta["metrics"]
+
+
+def test_load_rejects_sklearn_version_mismatch(tmp_path):
+    artifact = _tiny_artifact()
+    artifact.metadata["sklearn_version"] = "0.0.1"
+    artifact.save(tmp_path)
+    with pytest.raises(ModelLoadError, match="scikit-learn"):
+        ModelArtifact.load(tmp_path, BASELINE_FEATURES)
+
+
+def test_train_records_sklearn_version(tmp_path):
+    import sklearn
+
+    train_main(["--data", str(FIXTURE), "--out", str(tmp_path)])
+    meta = json.loads((tmp_path / "metadata.json").read_text())
+    assert meta["sklearn_version"] == sklearn.__version__
