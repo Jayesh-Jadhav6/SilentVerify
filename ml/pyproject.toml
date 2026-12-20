@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passive-captcha-ml"
+version = "0.1.0"
+description = "Data loading, behavioral features and training for Passive CAPTCHA"
+requires-python = ">=3.12"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "scikit-learn==1.6.1",  # must match the version that saved models/*/model.joblib
+  "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["passive_captcha_ml"]

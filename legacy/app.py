@@ -4,6 +4,10 @@ import json
 import csv
 import os
 import joblib
+from datetime import datetime
+from flask import send_file
+
+
 
 # Load model once when server starts
 model = joblib.load("passive_captcha_model.pkl")
@@ -16,6 +20,27 @@ def serve_index():
     return app.send_static_file("index.html")
 
 CSV_FILE = "user_data.csv"
+
+@app.route("/download-data")
+def download_data():
+    if not os.path.exists(CSV_FILE):
+        return {"error": "No data file found"}, 404
+
+    try:
+        return send_file(
+            CSV_FILE,
+            mimetype="text/csv",
+            as_attachment=True,
+            download_name="user_data.csv"
+        )
+    except Exception as e:
+        print("Error sending CSV:", e)
+        return {"error": "Failed to send file"}, 500
+
+
+@app.route("/dashboard")
+def serve_dashboard():
+    return app.send_static_file("dashboard.html")
 
 
 @app.route("/stats")
@@ -33,6 +58,39 @@ def get_stats():
     except Exception as e:
         print("Error reading stats:", e)
         return {"error": "Could not read stats"}, 500
+
+
+@app.route("/dashboard-data")
+def dashboard_data():
+    sessions = []
+    try:
+        with open(CSV_FILE, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                try:
+                    mouse_count = len(json.loads(row.get("mouseMoves", "[]")))
+                    click_count = len(json.loads(row.get("clicks", "[]")))
+                    scroll_count = len(json.loads(row.get("scrolls", "[]")))
+                except Exception:
+                    mouse_count = click_count = scroll_count = None
+
+                sessions.append({
+                    "timestamp": row.get("timestamp", "-"),
+                    "label": row.get("label"),
+                    "timeOnPage": row.get("timeOnPage"),
+                    "mouseCount": mouse_count,
+                    "clickCount": click_count,
+                    "scrollCount": scroll_count,
+                    "userAgent": row.get("userAgent")
+                })
+        # show only last 100 sessions (to avoid huge page)
+        sessions = sessions[-100:]
+        return {"sessions": sessions}
+    except Exception as e:
+        print("Error reading dashboard data:", e)
+        return {"error": "Could not read dashboard data"}, 500
+
+
 
 @app.route("/submit-data", methods=["POST"])
 def receive_data():
@@ -56,6 +114,7 @@ def receive_data():
         
         # Prepare row for CSV
         row = {
+            "timestamp": datetime.utcnow().isoformat(),
             "userAgent": data.get("userAgent"),
             "language": data.get("language"),
             "screenWidth": data.get("screenWidth"),

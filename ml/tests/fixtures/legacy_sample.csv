@@ -1,0 +1,8 @@
+userAgent,language,screenWidth,screenHeight,timeOnPage,mouseMoves,clicks,scrolls,label
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",en-GB,1536,864,7.756,"[{""x"": 1, ""y"": 2, ""t"": 1000}, {""x"": 5, ""y"": 6, ""t"": 1016}]","[{""x"": 5, ""y"": 6, ""t"": 1100}]","[{""scrollY"": 10, ""t"": 1200}]",human
+Mozilla/5.0 (Windows NT 10.0; Win64; x64),en-US,1920,1080,12.5,"[{""x"": 1, ""y"": 2, ""t"": 1000}, {""x"": 5, ""y"": 6, ""t"": 1016}]","[{""x"": 5, ""y"": 6, ""t"": 1100}]",[],human
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36,en-US,1920,1080,9.1,"[{""x"": 1, ""y"": 2, ""t"": 1000}, {""x"": 5, ""y"": 6, ""t"": 1016}]",[],[],human
+FakeBotAgent/1.0,en-US,800,600,1.2,[],[],[],bot
+FakeBotAgent/1.0,en-US,800,600,1.5,[],[],[],human
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",en-GB,1536,864,4.0,"[{""x"": 1, ""y"": 2, ""t"": 1000}, {""x"": 5, ""y"": 6, ""t"": 1016}]","[{""x"": 5, ""y"": 6, ""t"": 1100}]",[],bot
+2025-11-24T15:24:22.204288,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",en-GB,1536,864,6.25,"[{""x"": 1, ""y"": 2, ""t"": 1000}, {""x"": 5, ""y"": 6, ""t"": 1016}]","[{""x"": 5, ""y"": 6, ""t"": 1100}]",[],human
